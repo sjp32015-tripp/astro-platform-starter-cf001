@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const cookies = Astro.request.headers.get("cookie") || "";
+const sessionMatch = cookies.match(/session=([^;]+)/);
+
+if (!sessionMatch) {
+  return Astro.redirect("/login");
+}
+
+const sessionToken = sessionMatch[1];
+
+let membershipType = "basic";
+let memberName = "Member";
+
+try {
+  const response = await fetch(`${Astro.url.origin}/api/verify-session`, {
+    headers: { Cookie: `session=${sessionToken}` },
+  });
+
+  if (!response.ok) {
+    return Astro.redirect("/login");
+  }
+
+  const data = await response.json();
+  membershipType = data.membershipType;
+  memberName = data.name || "Member";
+} catch (error) {
+  return Astro.redirect("/login");
+}
+---
+
+<Layout title="Community Hub - Ground Game Guidance">
+  <div class="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800">
+    <div class="container mx-auto px-4 py-8">
+      <div class="flex justify-between items-center mb-8">
+        <div class="flex items-center gap-4">
+          <img src="/images/ggg-logo.png" alt="GGG Logo" class="w-16 h-16 rounded-full" />
+          <div>
+            <h1 class="text-3xl font-bold text-white">Community Hub</h1>
+            <p class="text-gray-400">Welcome back, {memberName}!</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          {membershipType === "full" && (
+            <a href="/members" class="btn">Full Access Area</a>
+          )}
+          <form action="/api/logout" method="POST" class="inline">
+            <button type="submit" class="btn bg-gray-700 hover:bg-gray-600">Sign Out</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid gap-6 mb-8">
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+          <h2 class="text-2xl font-bold text-white mb-4">Welcome to Ground Game Guidance</h2>
+          <p class="text-gray-300 mb-4">
+            You're now part of a transformative community dedicated to personal growth, emotional guidance, 
+            and building world peace. This is your space to connect, share, and grow alongside like-minded individuals.
+          </p>
+          <div class="bg-gray-900/50 p-4 rounded">
+            <h3 class="text-lg font-semibold text-primary mb-2">Your Membership</h3>
+            <p class="text-gray-300">
+              {membershipType === "basic" 
+                ? "Community Access - $29/month" 
+                : "Full Access - $79/month"}
+            </p>
+            {membershipType === "basic" && (
+              <p class="text-sm text-gray-400 mt-2">
+                Upgrade to Full Access for direct access to co-founders and exclusive content.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+          <h2 class="text-2xl font-bold text-white mb-4">Community Discussions</h2>
+          <div class="space-y-4">
+            <div class="bg-gray-900/50 p-4 rounded hover:bg-gray-900/70 transition cursor-pointer">
+              <h3 class="text-lg font-semibold text-white mb-2">General Discussion</h3>
+              <p class="text-gray-400 text-sm mb-2">Connect with community members on various topics</p>
+              <div class="flex items-center gap-4 text-xs text-gray-500">
+                <span>152 members</span>
+                <span>•</span>
+                <span>45 posts this week</span>
+              </div>
+            </div>
+
+            <div class="bg-gray-900/50 p-4 rounded hover:bg-gray-900/70 transition cursor-pointer">
+              <h3 class="text-lg font-semibold text-white mb-2">Personal Growth</h3>
+              <p class="text-gray-400 text-sm mb-2">Share your journey and learn from others</p>
+              <div class="flex items-center gap-4 text-xs text-gray-500">
+                <span>127 members</span>
+                <span>•</span>
+                <span>38 posts this week</span>
+              </div>
+            </div>
+
+            <div class="bg-gray-900/50 p-4 rounded hover:bg-gray-900/70 transition cursor-pointer">
+              <h3 class="text-lg font-semibold text-white mb-2">Emotional Intelligence</h3>
+              <p class="text-gray-400 text-sm mb-2">Discussions on emotional awareness and guidance</p>
+              <div class="flex items-center gap-4 text-xs text-gray-500">
+                <span>98 members</span>
+                <span>•</span>
+                <span>27 posts this week</span>
+              </div>
+            </div>
+
+            <div class="bg-gray-900/50 p-4 rounded hover:bg-gray-900/70 transition cursor-pointer">
+              <h3 class="text-lg font-semibold text-white mb-2">World Peace Initiative</h3>
+              <p class="text-gray-400 text-sm mb-2">Ideas and discussions about the World Peace Tour</p>
+              <div class="flex items-center gap-4 text-xs text-gray-500">
+                <span>84 members</span>
+                <span>•</span>
+                <span>19 posts this week</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+          <h2 class="text-2xl font-bold text-white mb-4">Recent Updates</h2>
+          <div class="space-y-4">
+            <div class="border-l-2 border-primary pl-4">
+              <p class="text-sm text-gray-400">2 days ago</p>
+              <p class="text-white">New community guidelines posted - please review</p>
+            </div>
+            <div class="border-l-2 border-primary pl-4">
+              <p class="text-sm text-gray-400">5 days ago</p>
+              <p class="text-white">Welcome to 25 new members this week!</p>
+            </div>
+            <div class="border-l-2 border-primary pl-4">
+              <p class="text-sm text-gray-400">1 week ago</p>
+              <p class="text-white">World Peace Tour planning begins - stay tuned for updates</p>
+            </div>
+          </div>
+        </div>
+
+        {membershipType === "basic" && (
+          <div class="bg-gradient-to-br from-primary/20 to-complementary/20 rounded-lg p-6 border-2 border-primary">
+            <h2 class="text-2xl font-bold text-white mb-4">Upgrade to Full Access</h2>
+            <p class="text-gray-300 mb-4">
+              Get direct access to co-founders Steven Powers and Eric Chapman, exclusive content, 
+              and early access to World Peace Tour opportunities.
+            </p>
+            <a href="/upgrade" class="btn">Upgrade Now - $79/month</a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,19 +1,106 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Ground Game Guidance - Join Our Community">
+    <div class="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <img src="/images/ggg-logo.png" alt="Ground Game Guidance Logo" class="mx-auto mb-6 w-48 h-48 rounded-full shadow-lg" />
+                <h1 class="text-5xl font-bold text-white mb-4">Ground Game Guidance</h1>
+                <p class="text-xl text-gray-300 mb-8">Join a transformative community dedicated to personal growth, emotional guidance, and building world peace.</p>
+            </div>
+
+            <div class="mb-12">
+                <img src="/images/ggg-banner.png" alt="Ground Game Guidance" class="w-full rounded-lg shadow-2xl" />
+            </div>
+
+            <div class="max-w-5xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">Choose Your Membership</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 rounded-lg shadow-xl p-8 border-2 border-gray-700 hover:border-primary transition-colors">
+                        <h3 class="text-2xl font-bold text-white mb-4">Community Access</h3>
+                        <div class="text-5xl font-bold text-primary mb-6">$29<span class="text-xl text-gray-400">/month</span></div>
+                        <ul class="text-gray-300 mb-8 space-y-3">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Access to Community Hub</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>General community discussions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Connect with like-minded members</span>
+                            </li>
+                        </ul>
+                        <form action="/api/register" method="POST" class="space-y-4">
+                            <input type="hidden" name="membership_type" value="basic" />
+                            <input type="email" name="email" placeholder="Email Address" required class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <input type="text" name="name" placeholder="Full Name" required class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <input type="password" name="password" placeholder="Choose Password" required minlength="8" class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <button type="submit" class="btn btn-lg w-full">Join Community - $29/month</button>
+                        </form>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg shadow-xl p-8 border-2 border-primary hover:border-primary/80 transition-colors relative">
+                        <div class="absolute top-0 right-0 bg-primary text-primary-content px-4 py-1 rounded-bl-lg rounded-tr-lg font-semibold">POPULAR</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Full Access</h3>
+                        <div class="text-5xl font-bold text-primary mb-6">$79<span class="text-xl text-gray-400">/month</span></div>
+                        <ul class="text-gray-300 mb-8 space-y-3">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Everything in Community Access</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Direct access to Steven Powers (Trauma & Emotion Guide)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Direct access to Eric Chapman (Co-Founder)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Exclusive content and resources</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>World Peace Tour updates & opportunities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Conversational prompt engineering sessions</span>
+                            </li>
+                        </ul>
+                        <form action="/api/register" method="POST" class="space-y-4">
+                            <input type="hidden" name="membership_type" value="full" />
+                            <input type="email" name="email" placeholder="Email Address" required class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <input type="text" name="name" placeholder="Full Name" required class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <input type="password" name="password" placeholder="Choose Password" required minlength="8" class="w-full px-4 py-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-primary focus:outline-none" />
+                            <button type="submit" class="btn btn-lg w-full">Join Full Access - $79/month</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-gray-400 mb-8">
+                <p>Already a member? <a href="/login" class="text-primary hover:text-primary/80">Sign in here</a></p>
+            </div>
+
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white mb-6">About Ground Game Guidance</h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                    Founded by Steven Powers, a trauma guide and emotion guide specializing in conversational prompt engineering, 
+                    and Eric Chapman, Ground Game Guidance is building a transformative community platform.
+                </p>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    Our mission extends beyond personal growth - we're building toward the World Peace Tour, 
+                    creating a movement that combines emotional intelligence, personal development, and global impact.
+                </p>
+            </div>
+        </div>
+    </div>
 </Layout>
